@@ -58,4 +58,39 @@ class StudentManger:
 
         for i in self.students:
             i.display_info()
-        
+
+
+    def find_student(self, student_id):
+
+        for i in self.students:
+            if i.student_id == student_id:
+                return i
+        return None
+
+    def search_student(self):
+
+        student_id = int(input("enter student id to search: "))
+        student = self.find_student(student_id)
+
+        if student is not None:
+            student.display_info()
+        else:
+            print("Student not found.")
+
+    def update_student(self):
+
+        student_id = int(input("enter student id to update student info: "))
+        student = self.find_student(student_id)
+
+        if student is None:
+            print("Student not found.")
+            return
+        else:
+            name = input("enter new name: ")
+            age = int(input("enter new age: "))
+            course = input("enter new course: ")
+            marks = float(input("enter new marks: "))
+
+            student.update_info(name, age, course, marks)
+            print("Student info updated successfully")
+    
