@@ -27,11 +27,6 @@ class Student:
 s1 = Student(1, "Ankit", 21, "Full-Stack", 88)
 s2 = Student(2, "Keshav", 21, "DSA", 95)
 
-s1.display_info()
-s2.display_info()
-
-
-
 class StudentManger:
 
     def __init__(self):
@@ -97,4 +92,40 @@ class StudentManger:
     def delete_student(self):
     
         student_id = int(input("enter student id to delete: "))
-        student = self.find_student()
+        student = self.find_student(student_id)
+
+        if student is None:
+            print("Student not found.")
+            return
+        else:
+            self.students.remove(student)
+            print("Student deleted successfully.")
+
+    def cal_avg(self):
+
+        if len(self.students) == 0:
+            print("No students found")
+            return
+        else:
+            total = 0
+
+            for i in self.students:
+                total += i.marks
+
+        avg = total / len(self.students)
+        print("Average marks: ", avg)
+def show_menu():
+    print()
+    print("==================================")
+    print("     STUDENT MANAGEMENT SYSTEM")
+    print("==================================")
+    print()
+    print("1. Admin Login")
+    print("2. Add Student")
+    print("3. View All Students")
+    print("4. Search Student")
+    print("5. Update Student")
+    print("6. Delete Student")
+    print("7. Calculate Average Marks")
+    print("8. Exit")
+    print()
