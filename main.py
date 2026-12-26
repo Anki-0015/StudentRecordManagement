@@ -25,4 +25,37 @@ class Student:
 
 
 s1 = Student(1, "Ankit", 21, "Full-Stack", 88)
-s2 = Student(2, "Keshav", 21, "DSA", 9)
+s2 = Student(2, "Keshav", 21, "DSA", 95)
+
+s1.display_info()
+s2.display_info()
+
+
+
+class StudentManger:
+
+    def __init__(self):
+
+        self.students = []
+
+    def add_student(self):
+
+        student_id = int(input("enter student id: "))
+        name = input("enter student name: ")
+        age = int(input("enter student age: "))
+        course = input("enter student course: ")
+        marks = float(input("enter student marks: "))        
+
+        student = Student(student_id, name, age, course, marks)
+        self.students.append(student)
+        print("Student added successfully!")
+
+    def display_students(self):
+
+        if len(self.students) == 0:
+            print("No students found.")
+            return
+
+        for i in self.students:
+            i.display_info()
+        
