@@ -114,6 +114,8 @@ class StudentManger:
 
         avg = total / len(self.students)
         print("Average marks: ", avg)
+
+
 def show_menu():
     print()
     print("==================================")
@@ -129,3 +131,30 @@ def show_menu():
     print("7. Calculate Average Marks")
     print("8. Exit")
     print()
+
+manager = StudentManger()
+
+while True:
+
+    show_menu()
+    choice = input("enter your choice: ")
+
+    if choice == "1":
+        print("do it later")
+    elif choice == "2":
+        manager.add_student()
+    elif choice == "3":
+        manager.display_students()
+    elif choice == "4":
+        manager.search_student()
+    elif choice == "5":
+        manager.update_student()
+    elif choice == "6":
+        manager.delete_student()
+    elif choice == "7":
+        manager.cal_avg()
+    elif choice == "8":
+        print("Exiting the program...")
+        break
+    else:
+        print("Invalid choice. Please try again.")
