@@ -93,4 +93,8 @@ class StudentManger:
 
             student.update_info(name, age, course, marks)
             print("Student info updated successfully")
+
+    def delete_student(self):
     
+        student_id = int(input("enter student id to delete: "))
+        student = self.find_student()
