@@ -1,0 +1,37 @@
+[
+    {
+        "student_id": 1,
+        "name": "Ankit",
+        "age": 21,
+        "course": "Full-Stack",
+        "marks": 88.0
+    },
+    {
+        "student_id": 2,
+        "name": "Keshav",
+        "age": 21,
+        "course": "DSA",
+        "marks": 95.0
+    },
+    {
+        "student_id": 3,
+        "name": "Asha",
+        "age": 20,
+        "course": "BCA",
+        "marks": 76.5
+    },
+    {
+        "student_id": 4,
+        "name": "Ravi",
+        "age": 22,
+        "course": "BSc",
+        "marks": 64.0
+    },
+    {
+        "student_id": 5,
+        "name": "Meera",
+        "age": 19,
+        "course": "Python",
+        "marks": 91.0
+    }
+]
