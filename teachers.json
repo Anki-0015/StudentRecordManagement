@@ -1,0 +1,27 @@
+[
+    {
+        "name": "Ananya Sharma",
+        "age": 32,
+        "subject": "Mathematics"
+    },
+    {
+        "name": "Rohan Mehta",
+        "age": 38,
+        "subject": "Computer Science"
+    },
+    {
+        "name": "Neha Iyer",
+        "age": 29,
+        "subject": "English"
+    },
+    {
+        "name": "Vikram Singh",
+        "age": 42,
+        "subject": "Physics"
+    },
+    {
+        "name": "Farah Khan",
+        "age": 36,
+        "subject": "Chemistry"
+    }
+]

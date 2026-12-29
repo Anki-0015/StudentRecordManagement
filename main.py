@@ -3,6 +3,7 @@ import json
 from datetime import datetime
 
 STUDENTS_FILE = "students.json"
+TEACHERS_FILE = "teachers.json"
 LOG_FILE = "activity.log"
 LOGIN_HISTORY_FILE = "login_history.log"
 CSV_FILE = "students.csv"
@@ -86,6 +87,14 @@ class Teacher(Person):
 
         super().display_details()
         print("Subject: ", self.subject)
+
+    def to_dict(self):
+
+        return {
+            "name": self.name,
+            "age": self.age,
+            "subject": self.subject
+        }
 
 class Student(Person):
 
@@ -202,6 +211,55 @@ class StudentManager:
         self.save_students()
         print("Student added successfully!")
 
+    def load_teachers(self):
+
+        try:
+            with open(TEACHERS_FILE, "r") as file:
+                records = json.load(file)
+            if not isinstance(records, list):
+                raise ValueError
+            return [Teacher(**record) for record in records]
+        except FileNotFoundError:
+            return []
+        except (ValueError, TypeError):
+            print("teachers.json is damaged. Repair it, or rename it to start fresh.")
+            return None
+
+    @admin_required
+    @log_operation
+    def add_teacher(self):
+
+        teachers = self.load_teachers()
+        if teachers is None:
+            return
+
+        name = input("enter teacher name: ").strip()
+        age = int(input("enter teacher age: "))
+        subject = input("enter teacher subject: ").strip()
+
+        if not name or not subject or age <= 0:
+            print("Enter a name, a positive age, and a subject.")
+            return
+
+        teachers.append(Teacher(name, age, subject))
+        with open(TEACHERS_FILE, "w") as file:
+            json.dump([teacher.to_dict() for teacher in teachers], file, indent=4)
+        print("Teacher added successfully!")
+
+    @log_operation
+    def view_teachers(self):
+
+        teachers = self.load_teachers()
+        if teachers is None:
+            return
+        if not teachers:
+            print("No teachers found.")
+            return
+
+        for teacher in teachers:
+            print()
+            teacher.display_details()
+
     @log_operation
     def view_students(self):
 
@@ -310,7 +368,8 @@ def show_menu():
     print("7. Calculate Average Marks")
     print("8. Exit")
     print("9. Export to CSV")
-    print("10. Show Sample Teacher")
+    print("10. View All Teachers")
+    print("11. Add Teacher")
     print()
 
 
@@ -349,8 +408,9 @@ while True:
         elif choice == "9":
             manager.export_csv()
         elif choice == "10":
-            teacher = Teacher("Priya", 35, "Python")
-            teacher.display_details()
+            manager.view_teachers()
+        elif choice == "11":
+            manager.add_teacher()
         else:
             print("Invalid choice. Please try again.")
 
