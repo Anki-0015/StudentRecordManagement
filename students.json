@@ -15,10 +15,10 @@
     },
     {
         "student_id": 3,
-        "name": "Asha",
-        "age": 20,
-        "course": "BCA",
-        "marks": 76.5
+        "name": "asha",
+        "age": 21,
+        "course": "BBA",
+        "marks": 83.0
     },
     {
         "student_id": 4,
